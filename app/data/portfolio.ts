@@ -158,7 +158,7 @@ export const builtWith = ["Figma", "Blender", "Next.js", "React", "Tailwind CSS"
 // Text in [square brackets] is a placeholder — replace it with your own.
 // A screen or board exported from Figma into public/. `w`/`h` are the frame's
 // size, so the page reserves the right space. Missing files show a labelled plate.
-export type Figure = { src: string; alt: string; caption?: string; w: number; h: number };
+export type Figure = { src: string; alt: string; caption?: string; w: number; h: number; crisp?: boolean }; // crisp: serve the file as-is, no resizing
 
 // An interactive figure drawn by app/components/cypher/CypherVisual.tsx.
 export type VisualName = "survey" | "follow" | "contrast" | "mode" | "layers" | "waveform" | "player" | "before-after";
@@ -473,13 +473,13 @@ export const caseStudies: CaseStudy[] = [
     tags: ["Design systems", "Team of 4", "zeroheight"],
     color: "#cc4302",
     hero: {
-      src: "/work/cypher/poster.webp",
+      src: "/work/cypher/poster-4k.webp",
       alt: "The Cypher album player, built from the UI kit's real components",
-      w: 2560,
-      h: 1440,
+      w: 3840,
+      h: 2160,
     },
     heroVideo: {
-      src: "/work/cypher/cypher-ui-kit.mp4",
+      src: "/work/cypher/cypher-ui-kit-4k.mp4",
       label: "The Cypher UI kit as an exploded drawing: color tokens, artwork, waveform and controls stack up, then collapse into the album player.",
     },
     meta: [
@@ -523,8 +523,9 @@ export const caseStudies: CaseStudy[] = [
             src: "/work/cypher/insights-board.webp",
             alt: "The team's insights board from the SoundCloud deconstruction",
             caption: "Our insights board from the deconstruction file.",
-            w: 2200,
-            h: 1995,
+            w: 3600,
+            h: 3264,
+            crisp: true,
           },
         ],
       },
@@ -554,8 +555,9 @@ export const caseStudies: CaseStudy[] = [
             src: "/work/cypher/color-flow.webp",
             alt: "Diagram following one orange from primitive to semantic to component token",
             caption: "One orange, from primitive to semantic to component token.",
-            w: 1700,
-            h: 912,
+            w: 3400,
+            h: 1824,
+            crisp: true,
           },
         ],
       },
@@ -581,22 +583,25 @@ export const caseStudies: CaseStudy[] = [
             src: "/work/cypher/waveform-doc.webp",
             alt: "The Waveform documentation page: description, anatomy, size, usage and accessibility",
             caption: "My Waveform page, from description down to keyboard and screen reader behavior.",
-            w: 1600,
-            h: 2917,
+            w: 3200,
+            h: 5835,
+            crisp: true,
           },
           {
             src: "/work/cypher/zh-covers.webp",
             alt: "Orange illustrated shortcut covers for the zeroheight docs",
             caption: "Shortcut covers I drew for the zeroheight site.",
-            w: 1600,
-            h: 1215,
+            w: 3456,
+            h: 2624,
+            crisp: true,
           },
           {
             src: "/work/cypher/logo-explorations.webp",
             alt: "Four logo explorations where a dotted waveform builds into the SoundCloud cloud",
             caption: "Logo explorations.",
-            w: 2400,
-            h: 530,
+            w: 3388,
+            h: 748,
+            crisp: true,
           },
         ],
       },
