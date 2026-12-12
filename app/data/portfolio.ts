@@ -551,7 +551,7 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         heading: "Drawing the parts",
-        body: "I drew the pieces of Cypher that aren't boxes with text in them: the logo, the artist tool illustrations, the zeroheight covers and the waveform and comment pieces.",
+        body: "I drew the pieces of Cypher that aren't boxes with text in them: the logo, the zeroheight covers and the waveform and comment pieces.",
         visuals: ["drawn"],
       },
       {

@@ -26,7 +26,7 @@ export default function DocBuild() {
         />
       </div>
       <figcaption className="mt-3 text-sm text-[var(--muted)]">
-        Building a page in zeroheight: the intro, the Figma anatomy frame, size notes and annotations, then the page as readers see it.
+        Building a page in zeroheight: the intro, the Switch component pulled in from Figma, then anatomy notes with zeroheight’s annotation tool.
       </figcaption>
     </figure>
   );

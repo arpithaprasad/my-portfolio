@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 
 /*
  * Everything in Cypher that was drawn by hand rather than assembled from
- * parts: logo, illustrations, shortcut covers, waveform and comment pieces.
+ * parts: logo, shortcut covers, waveform and comment pieces.
  */
 
 const A = "/work/cypher/";
@@ -41,22 +41,6 @@ export default function DrawnGallery() {
           </div>
         </Tile>
 
-        {/* Artist tool illustrations */}
-        <Tile label="Artist tool illustrations" className="md:col-span-2">
-          <div className="grid grid-cols-4 gap-2 px-4 py-8 md:px-6 md:py-10">
-            {["tool-replace", "tool-master", "tool-amplify", "tool-distribute"].map((t, i) => (
-              <motion.img
-                key={t}
-                src={A + t + ".webp"}
-                alt=""
-                className="w-full"
-                whileHover={reduce ? undefined : { rotate: -6, scale: 1.08 }}
-                {...float(i + 1)}
-              />
-            ))}
-          </div>
-        </Tile>
-
         {/* Waveform dots */}
         <Tile label="Waveform · dots" className="md:col-span-2">
           <div className="grid h-full place-items-center px-5 py-8 md:px-8">
@@ -77,7 +61,7 @@ export default function DrawnGallery() {
         </Tile>
 
         {/* Comment pieces */}
-        <Tile label="Comment pieces" className="md:col-span-1">
+        <Tile label="Comment pieces" className="md:col-span-2">
           <div className="grid h-full place-items-center px-4 py-8">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={A + "comments-at-playhead.webp"} alt="" className="w-full max-w-[220px]" />
@@ -85,7 +69,7 @@ export default function DrawnGallery() {
         </Tile>
 
         {/* Logo explorations */}
-        <Tile label="Directions before the final" className="md:col-span-3">
+        <Tile label="Directions before the final" className="md:col-span-4">
           <div className="grid grid-cols-3 gap-3 px-4 pb-10 pt-6 md:px-6">
             {[
               ["logo-dir1", "Dotted rise"],
@@ -102,7 +86,7 @@ export default function DrawnGallery() {
         </Tile>
       </div>
       <figcaption className="mt-3 text-sm text-[var(--muted)]">
-        Everything I drew for Cypher: the logo and its directions, illustrations, zeroheight covers and the waveform and comment pieces.
+        What I drew for Cypher: the logo and its directions, the zeroheight covers and the waveform and comment pieces.
       </figcaption>
     </figure>
   );
