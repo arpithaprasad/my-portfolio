@@ -161,7 +161,7 @@ export const builtWith = ["Figma", "Blender", "Next.js", "React", "Tailwind CSS"
 export type Figure = { src: string; alt: string; caption?: string; w: number; h: number; crisp?: boolean }; // crisp: serve the file as-is, no resizing
 
 // An interactive figure drawn by app/components/cypher/CypherVisual.tsx.
-export type VisualName = "survey" | "audit" | "follow" | "contrast" | "mode" | "layers" | "waveform" | "player" | "before-after";
+export type VisualName = "survey" | "audit" | "follow" | "contrast" | "mode" | "layers" | "waveform" | "player" | "before-after" | "docs";
 
 export type CaseSection = {
   heading: string;
@@ -560,15 +560,8 @@ export const caseStudies: CaseStudy[] = [
       {
         heading: "Writing down the tuning",
         body: "Every zeroheight page I wrote follows one template: description, anatomy, size, usage, states and accessibility. Writing the accessibility part changed the components. The waveform became a keyboard slider (arrows skip 5 seconds, screen readers hear \"1:24 of 3:30\"), and the comments switch announces on or off. I also made the shortcut covers and illustrations for the docs.",
+        visuals: ["docs"],
         figures: [
-          {
-            src: "/work/cypher/waveform-doc.webp",
-            alt: "The Waveform documentation page: description, anatomy, size, usage and accessibility",
-            caption: "My Waveform page, from description down to keyboard and screen reader behavior.",
-            w: 3200,
-            h: 5835,
-            crisp: true,
-          },
           {
             src: "/work/cypher/zh-covers.webp",
             alt: "Orange illustrated shortcut covers for the zeroheight docs",

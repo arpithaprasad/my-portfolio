@@ -2,6 +2,7 @@
 
 import { animate, motion, useInView, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import DocBuild from "./DocBuild";
 
 /*
  * Interactive figures for the Cypher case study. Every component image is a
@@ -22,7 +23,8 @@ export type CypherVisualName =
   | "layers"
   | "waveform"
   | "player"
-  | "before-after";
+  | "before-after"
+  | "docs";
 
 export default function CypherVisual({ name }: { name: CypherVisualName }) {
   switch (name) {
@@ -44,6 +46,8 @@ export default function CypherVisual({ name }: { name: CypherVisualName }) {
       return <LivePlayer />;
     case "before-after":
       return <ScreensSlider />;
+    case "docs":
+      return <DocBuild />;
   }
 }
 
@@ -491,7 +495,7 @@ function WaveformExplode() {
   return (
     <Plate caption="Scroll: the waveform splits into the parts I documented, then snaps back together.">
       <div ref={ref} className="px-6 py-24 md:px-14 md:py-32">
-        <div className="relative mx-auto max-w-[720px]" style={{ aspectRatio: `${WBOX.w} / ${WBOX.h}` }}>
+        <div className="relative mx-auto max-w-[720px]" style={{ aspectRatio: `${WBOX.w} / ${WBOX.h}`, containerType: "inline-size" }}>
           <motion.div className="absolute inset-0" style={{ y: reduce ? 0 : yUn }}>
             <Layer src="wf-unplayed.webp" x={0} y={30} w={837} h={103} box={WBOX} />
             <motion.span className={`${mono} absolute right-0 top-[18%] text-[#fe875f]`} style={{ opacity: labelOpacity }}>
@@ -528,17 +532,20 @@ function WaveformExplode() {
 function ElapsedPill({ x, y, box, seconds }: { x: number; y: number; box: { w: number; h: number }; seconds: number }) {
   const m = Math.floor(seconds / 60);
   const s = String(seconds % 60).padStart(2, "0");
+  const cq = (px: number) => `${(px / box.w) * 100}cqw`;
   return (
     <span
-      className="absolute grid place-items-center rounded-[4px] font-mono leading-none tabular-nums"
+      className="absolute grid place-items-center font-mono font-medium leading-none tabular-nums"
       style={{
         left: `${(x / box.w) * 100}%`,
         top: `${(y / box.h) * 100}%`,
         width: `${(46 / box.w) * 100}%`,
         height: `${(24 / box.h) * 100}%`,
+        borderRadius: cq(6),
         background: "#501400",
         color: "#fe875f",
-        fontSize: "clamp(7px, 1.1vw, 12px)",
+        fontSize: cq(11),
+        letterSpacing: cq(0.4),
       }}
     >
       {m}:{s}
@@ -578,7 +585,7 @@ function LivePlayer() {
   return (
     <figure>
       <div ref={ref} className="relative overflow-hidden rounded-lg bg-[#121212] p-3 md:p-6">
-        <div className="relative w-full" style={{ aspectRatio: `${PBOX.w} / ${PBOX.h}` }}>
+        <div className="relative w-full" style={{ aspectRatio: `${PBOX.w} / ${PBOX.h}`, containerType: "inline-size" }}>
           <Layer src="art-tint.webp" x={0} y={0} w={1240} h={380} box={PBOX} />
           <Layer src="artwork.webp" x={912} y={42} w={296} h={296} box={PBOX} alt="eternal sunshine album artwork" />
           <Layer src="header.webp" x={32} y={42} w={848} h={92} box={PBOX} style={{ opacity: comments ? 1 : 0, transition: "opacity .25s" }} />
