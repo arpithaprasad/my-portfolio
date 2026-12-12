@@ -4,6 +4,7 @@ import { animate, motion, useInView, useReducedMotion, useScroll, useTransform }
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import DocBuild from "./DocBuild";
 import DrawnGallery from "./DrawnGallery";
+import Heard from "./Heard";
 import { ColorFoundTuned, PrincipleCards, ProblemCards } from "./Cards";
 
 /*
@@ -29,7 +30,8 @@ export type CypherVisualName =
   | "docs"
   | "drawn"
   | "principles"
-  | "color-audit";
+  | "color-audit"
+  | "heard";
 
 export default function CypherVisual({ name }: { name: CypherVisualName }) {
   switch (name) {
@@ -59,6 +61,8 @@ export default function CypherVisual({ name }: { name: CypherVisualName }) {
       return <PrincipleCards />;
     case "color-audit":
       return <ColorFoundTuned />;
+    case "heard":
+      return <Heard />;
   }
 }
 

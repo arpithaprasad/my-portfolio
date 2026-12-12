@@ -161,7 +161,7 @@ export const builtWith = ["Figma", "Blender", "Next.js", "React", "Tailwind CSS"
 export type Figure = { src: string; alt: string; caption?: string; w: number; h: number; crisp?: boolean }; // crisp: serve the file as-is, no resizing
 
 // An interactive figure drawn by app/components/cypher/CypherVisual.tsx.
-export type VisualName = "survey" | "audit" | "follow" | "contrast" | "mode" | "layers" | "waveform" | "player" | "before-after" | "docs" | "drawn" | "principles" | "color-audit";
+export type VisualName = "survey" | "audit" | "follow" | "contrast" | "mode" | "layers" | "waveform" | "player" | "before-after" | "docs" | "drawn" | "principles" | "color-audit" | "heard";
 
 export type CaseSection = {
   heading: string;
@@ -183,6 +183,7 @@ export type CaseStudy = {
   color: string;
   hero?: Figure; // also used as the card image
   heroVideo?: { src: string; label: string }; // plays in place of the hero image (hero is its poster)
+  cover?: { still: string; video: string }; // work-card cover: still scene, clip plays on hover
   meta: { label: string; value: string }[];
   tldr?: { label: string; text: string }[];
   sections: CaseSection[];
@@ -469,7 +470,8 @@ export const caseStudies: CaseStudy[] = [
     name: "Cypher",
     title: "Slightly out of tune: a design system for SoundCloud",
     description:
-      "A team-built design system for SoundCloud's listener experience. I owned color, the waveform, comments, players and media, plus their zeroheight docs.",
+      "SoundCloud had seven versions of its Follow button and one overworked orange. We tuned it into one system.",
+    cover: { still: "/work/cypher/cover-still.webp", video: "/work/cypher/cover-hover.mp4" },
     tags: ["Design systems", "Team of 4", "zeroheight"],
     color: "#cc4302",
     hero: {
@@ -527,17 +529,20 @@ export const caseStudies: CaseStudy[] = [
       {
         heading: "Tuning orange",
         body: "Color was my part. The deconstruction showed what was off, so I started there.",
-        points: ["Takeaway: a clear token name is tiny documentation."],
+        points: [
+          "Some contrast fixes were one pointer change. The comment bubble timestamp now points to color-text-secondary and reads at 5.0:1.",
+          "Takeaway: a clear token name is tiny documentation.",
+        ],
         visuals: ["color-audit", "contrast", "mode"],
       },
       {
         heading: "Finding the beat",
-        body: "Dots beat LED, purely on looks. Then I split the waveform into parts, so every player shares the same pieces and Playback tokens. The hardest component got easier once it stopped being one component.",
+        body: "Dots beat LED, purely on looks. Then I split the waveform into parts, so every player shares the same pieces and Playback tokens. The hardest component got easier once it stopped being one component. To a screen reader the dots say nothing; what it hears is the time.",
         visuals: ["waveform"],
       },
       {
         heading: "Turning down the crowd noise",
-        body: "I built 11 comment components, from a single dot to a full thread, and five players out of everything above. The team's favorite piece was the off switch: comments go away and the waveform stays. Remember the annoyed listener? Sorted.",
+        body: "I built 11 comment components, from a single dot to a full thread, and five players out of everything above. The team's favorite piece was the off switch: comments go away and the waveform stays. Remember the annoyed listener? Sorted. Comments that change during playback are never read out on their own either.",
         visuals: ["player"],
       },
       {
@@ -546,8 +551,13 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         heading: "Writing down the tuning",
-        body: "Every zeroheight page I wrote follows one template: description, anatomy, size, usage, states and accessibility. Writing the accessibility part changed the components. The waveform became a keyboard slider (arrows skip 5 seconds, screen readers hear \"1:24 of 3:30\"), and the comments switch announces on or off.",
+        body: "Every zeroheight page I wrote follows one template: description, anatomy, size, usage, states and accessibility.",
         visuals: ["docs"],
+      },
+      {
+        heading: "Tuned for every listener",
+        body: "Accessibility wasn't a last check. Each page ends with an accessibility tab: keyboard, screen reader, focus and contrast, then every WCAG criterion with a way to test it. Writing it changed the components. The waveform became a keyboard slider, and comment dots became one Tab stop instead of hundreds.",
+        visuals: ["heard"],
       },
       {
         heading: "Drawing the parts",
