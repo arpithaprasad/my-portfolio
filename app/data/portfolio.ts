@@ -191,24 +191,122 @@ export type CaseStudy = {
 
 export const caseStudies: CaseStudy[] = [
   {
-    slug: "firstspark",
-    sheet: "A-101",
-    name: "FirstSpark",
-    description: "Designing confidence for first-gen immigrants navigating the U.S. financial system.",
-    tags: ["UX Design", "Financial Services"],
-    color: "#c4622d",
+    slug: "cypher",
+    sheet: "A-104",
+    name: "Cypher",
+    title: "Slightly out of tune: a design system for SoundCloud",
+    description:
+      "SoundCloud had seven versions of its Follow button and one overworked orange. We tuned it into one system.",
+    cover: { still: "/work/cypher/cover-still.webp", video: "/work/cypher/cover-hover.mp4" },
+    tags: ["Design systems", "Team of 4", "zeroheight"],
+    color: "#cc4302",
+    hero: {
+      src: "/work/cypher/poster-4k.webp",
+      alt: "The Cypher album player, built from the UI kit's real components",
+      w: 3840,
+      h: 2160,
+    },
+    heroVideo: {
+      src: "/work/cypher/cypher-ui-kit-4k.mp4",
+      label: "The Cypher UI kit as an exploded drawing: color tokens, artwork, waveform and controls stack up, then collapse into the album player.",
+    },
     meta: [
-      { label: "Role", value: "[Your role]" },
-      { label: "Timeline", value: "[Duration]" },
-      { label: "Team", value: "[Team / solo]" },
-      { label: "Tools", value: "[Figma, …]" },
+      { label: "Role", value: "Color, waveform, comments, players, media" },
+      { label: "Timeline", value: "Sept to Dec 2026" },
+      { label: "Team", value: "Yungwei (Amy) Chen, Chloe Dahan, Christina Lu, me" },
+      { label: "Tools", value: "Figma, zeroheight" },
+    ],
+    tldr: [
+      { label: "The question", text: "Can SoundCloud feel like one app and still feel like SoundCloud?" },
+      { label: "My part", text: "100 primitives and 193 semantic tokens, the waveform, 11 comment components, five players, media and their zeroheight pages." },
+      { label: "The answer", text: "Yes, if the system decides what things mean instead of copying what they look like." },
     ],
     sections: [
-      { heading: "Overview", body: "[One paragraph: what FirstSpark is, who it's for, and the outcome.]" },
-      { heading: "The problem", body: "[What makes the U.S. financial system hard for first-generation immigrants?]" },
-      { heading: "Research", body: "[Who you talked to, what you learned, the insight that changed direction.]" },
-      { heading: "Design process", body: "[Key iterations and the decisions behind them.]" },
-      { heading: "Outcome", body: "[Final design, results, and what you'd do next.]" },
+      {
+        heading: "The question",
+        body: [
+          "Earlier this semester I rebuilt SoundCloud inside Porsche's design system. Everything came through except orange, which went neutral, and SoundCloud stopped feeling like SoundCloud. I left with a question: when does consistency start erasing identity?",
+          "Cypher was my second try, a system built for SoundCloud from scratch by four of us. It's an unofficial redesign of the core listener experience on desktop web. A cypher is the circle where everyone gets a turn on the mic.",
+        ],
+      },
+      {
+        heading: "Listeners could hear it",
+        body: "We surveyed 16 listeners. They called SoundCloud underground, niche and self-made. They also rated its consistency 2.9 out of 5. One said the comment overlay was annoying. Hold that thought.",
+        visuals: ["survey"],
+      },
+      {
+        heading: "The audit found the off notes",
+        body: "We took the desktop site apart into 15 categories. Five problems kept coming up, and each one came down to the same thing: a decision nobody wrote down, made again on every page.",
+        visuals: ["audit", "follow"],
+      },
+      {
+        heading: "Why redesign, not just unify",
+        body: [
+          "Unifying meant picking one of the seven buttons and copying it everywhere. But a lot of what we found was wrong, not just mismatched, so copying it would spread the problems. And I'd already seen what perfect consistency did in Porsche.",
+        ],
+        quote: { text: "The audit decides what's wrong. The listeners decide what stays.", cite: "How we split the job" },
+        visuals: ["principles"],
+      },
+      {
+        heading: "Four layers and house rules",
+        body: "Three principles held it together: easy to navigate, accessible (WCAG AA) and flexible. The guides are what make Cypher a system and not just a UI kit. They say what to call things, when to use them and how they behave.",
+        visuals: ["layers"],
+      },
+      {
+        heading: "Tuning orange",
+        body: "Color was my part. The deconstruction showed what was off, so I started there.",
+        points: [
+          "Some contrast fixes were one pointer change. The comment bubble timestamp now points to color-text-secondary and reads at 5.0:1.",
+          "Takeaway: a clear token name is tiny documentation.",
+        ],
+        visuals: ["color-audit", "contrast", "mode"],
+      },
+      {
+        heading: "Finding the beat",
+        body: "Dots beat LED, purely on looks. Then I split the waveform into parts, so every player shares the same pieces and Playback tokens. The hardest component got easier once it stopped being one component. To a screen reader the dots say nothing; what it hears is the time.",
+        visuals: ["waveform"],
+      },
+      {
+        heading: "Turning down the crowd noise",
+        body: "I built 11 comment components, from a single dot to a full thread, and five players out of everything above. The team's favorite piece was the off switch: comments go away and the waveform stays. Remember the annoyed listener? Sorted. Comments that change during playback are never read out on their own either.",
+        visuals: ["player"],
+      },
+      {
+        heading: "Cutting a note",
+        body: "When I merged into the team file, my Action button turned out to do the same job as an existing Badge. On a project about duplicate buttons, I'd made a duplicate button. I cut it.",
+      },
+      {
+        heading: "Writing down the tuning",
+        body: "Every zeroheight page I wrote follows one template: description, anatomy, size, usage, states and accessibility.",
+        visuals: ["docs"],
+      },
+      {
+        heading: "Tuned for every listener",
+        body: "Accessibility wasn't a last check. Each page ends with an accessibility tab: keyboard, screen reader, focus and contrast, then every WCAG criterion with a way to test it. Writing it changed the components. The waveform became a keyboard slider, and comment dots became one Tab stop instead of hundreds.",
+        visuals: ["heard"],
+      },
+      {
+        heading: "Drawing the parts",
+        body: "I drew the pieces of Cypher that aren't boxes with text in them: the logo, the zeroheight covers and the waveform and comment pieces.",
+        visuals: ["drawn"],
+      },
+      {
+        heading: "In tune, still SoundCloud",
+        body: "So, can SoundCloud feel like one app and still feel like SoundCloud? Yes, if the system decides what things mean instead of copying what they look like. In Porsche, function survived and identity shifted. In Cypher, function improved and identity stayed.",
+        visuals: ["before-after"],
+      },
+      {
+        heading: "If I did it again",
+        body: [
+          "The pitch went well. Looking back, there are three things I'd do differently.",
+        ],
+        points: [
+          "Merge into the team file sooner. I only caught my duplicate Action button when our files came together.",
+          "Test the waveform instead of picking it by eye. Dots beat LED on looks alone, and I'd put both in front of listeners first.",
+          "Start from mobile. 15 of 16 listeners we surveyed use the app, and Cypher only covers desktop.",
+          "Next: making every component responsive and taking Cypher to mobile, plus fixing artist purple, which only hits 2.9:1 on the dark canvas.",
+        ],
+      },
     ],
   },
   {
@@ -465,122 +563,24 @@ export const caseStudies: CaseStudy[] = [
     ],
   },
   {
-    slug: "cypher",
-    sheet: "A-104",
-    name: "Cypher",
-    title: "Slightly out of tune: a design system for SoundCloud",
-    description:
-      "SoundCloud had seven versions of its Follow button and one overworked orange. We tuned it into one system.",
-    cover: { still: "/work/cypher/cover-still.webp", video: "/work/cypher/cover-hover.mp4" },
-    tags: ["Design systems", "Team of 4", "zeroheight"],
-    color: "#cc4302",
-    hero: {
-      src: "/work/cypher/poster-4k.webp",
-      alt: "The Cypher album player, built from the UI kit's real components",
-      w: 3840,
-      h: 2160,
-    },
-    heroVideo: {
-      src: "/work/cypher/cypher-ui-kit-4k.mp4",
-      label: "The Cypher UI kit as an exploded drawing: color tokens, artwork, waveform and controls stack up, then collapse into the album player.",
-    },
+    slug: "firstspark",
+    sheet: "A-101",
+    name: "FirstSpark",
+    description: "Designing confidence for first-gen immigrants navigating the U.S. financial system.",
+    tags: ["UX Design", "Financial Services"],
+    color: "#c4622d",
     meta: [
-      { label: "Role", value: "Color, waveform, comments, players, media" },
-      { label: "Timeline", value: "Sept to Dec 2026" },
-      { label: "Team", value: "Yungwei (Amy) Chen, Chloe Dahan, Christina Lu, me" },
-      { label: "Tools", value: "Figma, zeroheight" },
-    ],
-    tldr: [
-      { label: "The question", text: "Can SoundCloud feel like one app and still feel like SoundCloud?" },
-      { label: "My part", text: "100 primitives and 193 semantic tokens, the waveform, 11 comment components, five players, media and their zeroheight pages." },
-      { label: "The answer", text: "Yes, if the system decides what things mean instead of copying what they look like." },
+      { label: "Role", value: "[Your role]" },
+      { label: "Timeline", value: "[Duration]" },
+      { label: "Team", value: "[Team / solo]" },
+      { label: "Tools", value: "[Figma, …]" },
     ],
     sections: [
-      {
-        heading: "The question",
-        body: [
-          "Earlier this semester I rebuilt SoundCloud inside Porsche's design system. Everything came through except orange, which went neutral, and SoundCloud stopped feeling like SoundCloud. I left with a question: when does consistency start erasing identity?",
-          "Cypher was my second try, a system built for SoundCloud from scratch by four of us. It's an unofficial redesign of the core listener experience on desktop web. A cypher is the circle where everyone gets a turn on the mic.",
-        ],
-      },
-      {
-        heading: "Listeners could hear it",
-        body: "We surveyed 16 listeners. They called SoundCloud underground, niche and self-made. They also rated its consistency 2.9 out of 5. One said the comment overlay was annoying. Hold that thought.",
-        visuals: ["survey"],
-      },
-      {
-        heading: "The audit found the off notes",
-        body: "We took the desktop site apart into 15 categories. Five problems kept coming up, and each one came down to the same thing: a decision nobody wrote down, made again on every page.",
-        visuals: ["audit", "follow"],
-      },
-      {
-        heading: "Why redesign, not just unify",
-        body: [
-          "Unifying meant picking one of the seven buttons and copying it everywhere. But a lot of what we found was wrong, not just mismatched, so copying it would spread the problems. And I'd already seen what perfect consistency did in Porsche.",
-        ],
-        quote: { text: "The audit decides what's wrong. The listeners decide what stays.", cite: "How we split the job" },
-        visuals: ["principles"],
-      },
-      {
-        heading: "Four layers and house rules",
-        body: "Three principles held it together: easy to navigate, accessible (WCAG AA) and flexible. The guides are what make Cypher a system and not just a UI kit. They say what to call things, when to use them and how they behave.",
-        visuals: ["layers"],
-      },
-      {
-        heading: "Tuning orange",
-        body: "Color was my part. The deconstruction showed what was off, so I started there.",
-        points: [
-          "Some contrast fixes were one pointer change. The comment bubble timestamp now points to color-text-secondary and reads at 5.0:1.",
-          "Takeaway: a clear token name is tiny documentation.",
-        ],
-        visuals: ["color-audit", "contrast", "mode"],
-      },
-      {
-        heading: "Finding the beat",
-        body: "Dots beat LED, purely on looks. Then I split the waveform into parts, so every player shares the same pieces and Playback tokens. The hardest component got easier once it stopped being one component. To a screen reader the dots say nothing; what it hears is the time.",
-        visuals: ["waveform"],
-      },
-      {
-        heading: "Turning down the crowd noise",
-        body: "I built 11 comment components, from a single dot to a full thread, and five players out of everything above. The team's favorite piece was the off switch: comments go away and the waveform stays. Remember the annoyed listener? Sorted. Comments that change during playback are never read out on their own either.",
-        visuals: ["player"],
-      },
-      {
-        heading: "Cutting a note",
-        body: "When I merged into the team file, my Action button turned out to do the same job as an existing Badge. On a project about duplicate buttons, I'd made a duplicate button. I cut it.",
-      },
-      {
-        heading: "Writing down the tuning",
-        body: "Every zeroheight page I wrote follows one template: description, anatomy, size, usage, states and accessibility.",
-        visuals: ["docs"],
-      },
-      {
-        heading: "Tuned for every listener",
-        body: "Accessibility wasn't a last check. Each page ends with an accessibility tab: keyboard, screen reader, focus and contrast, then every WCAG criterion with a way to test it. Writing it changed the components. The waveform became a keyboard slider, and comment dots became one Tab stop instead of hundreds.",
-        visuals: ["heard"],
-      },
-      {
-        heading: "Drawing the parts",
-        body: "I drew the pieces of Cypher that aren't boxes with text in them: the logo, the zeroheight covers and the waveform and comment pieces.",
-        visuals: ["drawn"],
-      },
-      {
-        heading: "In tune, still SoundCloud",
-        body: "So, can SoundCloud feel like one app and still feel like SoundCloud? Yes, if the system decides what things mean instead of copying what they look like. In Porsche, function survived and identity shifted. In Cypher, function improved and identity stayed.",
-        visuals: ["before-after"],
-      },
-      {
-        heading: "If I did it again",
-        body: [
-          "The pitch went well. Looking back, there are three things I'd do differently.",
-        ],
-        points: [
-          "Merge into the team file sooner. I only caught my duplicate Action button when our files came together.",
-          "Test the waveform instead of picking it by eye. Dots beat LED on looks alone, and I'd put both in front of listeners first.",
-          "Start from mobile. 15 of 16 listeners we surveyed use the app, and Cypher only covers desktop.",
-          "Next: making every component responsive and taking Cypher to mobile, plus fixing artist purple, which only hits 2.9:1 on the dark canvas.",
-        ],
-      },
+      { heading: "Overview", body: "[One paragraph: what FirstSpark is, who it's for, and the outcome.]" },
+      { heading: "The problem", body: "[What makes the U.S. financial system hard for first-generation immigrants?]" },
+      { heading: "Research", body: "[Who you talked to, what you learned, the insight that changed direction.]" },
+      { heading: "Design process", body: "[Key iterations and the decisions behind them.]" },
+      { heading: "Outcome", body: "[Final design, results, and what you'd do next.]" },
     ],
   },
   {
