@@ -311,13 +311,10 @@ export const caseStudies: CaseStudy[] = [
       {
         heading: "If I did it again",
         body: [
-          "The pitch went well. Looking back, there are three things I'd do differently.",
-        ],
-        points: [
-          "Merge into the team file sooner. I only caught my duplicate Action button when our files came together.",
-          "Test the waveform instead of picking it by eye. Dots beat LED on looks alone, and I'd put both in front of listeners first.",
-          "Start from mobile. 15 of 16 listeners we surveyed use the app, and Cypher only covers desktop.",
-          "Next: making every component responsive and taking Cypher to mobile, plus fixing artist purple, which only hits 2.9:1 on the dark canvas.",
+          "SoundCloud had seven versions of its Follow button and one orange doing too many jobs. Cypher brings those decisions into one system while keeping the parts that make listening on SoundCloud feel familiar, like following the waveform and seeing what someone said at a specific moment in a track.",
+          "Building the color tokens made me decide what orange was doing in each place we used it. Once those roles were clear, Listener and Artist mode could have distinct accents and still use the same components.",
+          "I picked dots for the waveform because I liked how they looked. Writing the accessibility guidance made me think more carefully about how listeners find their way through a track, from knowing where they are to knowing when a comment appears. I’d bring those questions into the first sketches next time. I’d also document the Comments toggle while designing it. Writing down what it’s called, how someone knows whether it’s on and what changes when they use it helped me see how much of the interaction I’d left implicit in Figma.",
+          "With the Figma kit and zeroheight docs in place, I’d put the player in front of listeners and see how easily they can jump to a specific moment, when they turn comments off and what makes them want to bring them back. I’d want to keep the feeling of finding a comment right as the beat drops, with the option to get lost in the track on your own.",
         ],
         links: [{ kind: "slides", kicker: "Figma Slides", label: "Pitch deck", href: "https://www.figma.com/slides/OqpnWjEhY93qvCmFrrDbx0" }],
       },
