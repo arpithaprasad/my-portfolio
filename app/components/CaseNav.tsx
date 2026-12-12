@@ -36,7 +36,7 @@ export default function CaseNav({
 
   if (variant === "chips") {
     return (
-      <nav aria-label="Case study sections" className="-mx-6 flex gap-2 overflow-x-auto px-6 pb-2">
+      <nav aria-label="Case study sections" className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-2 md:-mx-8 md:px-8">
         {items.map((it) => {
           const on = it.id === active;
           return (

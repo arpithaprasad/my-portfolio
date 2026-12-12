@@ -69,11 +69,11 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
         backgroundImage: `linear-gradient(180deg, color-mix(in srgb, ${cs.color} 18%, var(--background)) 0, var(--background) 760px)`,
       }}
     >
-      <div className="mx-auto max-w-7xl px-6 pt-28 md:px-12 lg:grid lg:grid-cols-[minmax(240px,300px)_minmax(0,1fr)] lg:gap-x-16 lg:pt-20">
+      <div className="mx-auto w-full max-w-[1504px] px-5 md:px-8 pt-24 lg:grid lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-x-10 lg:pt-14">
         {/* Desktop sidebar */}
         <aside className="hidden lg:block">
           {/* Pinned, never scrolls on its own: on shorter screens the description and tags drop out so the links still fit. */}
-          <div className="sticky top-20 flex flex-col gap-4 py-8 [@media(max-height:760px)]:gap-3 [@media(max-height:760px)]:py-5">
+          <div className="sticky top-20 flex flex-col gap-4 py-6 [@media(max-height:760px)]:gap-3 [@media(max-height:760px)]:py-4">
             {back}
             {kicker}
             <h1 className="font-serif text-[1.85rem] font-medium leading-[1.1] tracking-tight [@media(max-height:760px)]:text-[1.6rem]">
@@ -87,7 +87,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           </div>
         </aside>
 
-        <div className="min-w-0 pb-24 lg:pt-10">
+        <div className="min-w-0 pb-20 lg:pt-6">
           {/* Mobile header */}
           <header className="space-y-4 lg:hidden">
             {back}
@@ -96,7 +96,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
             <p className="text-base leading-relaxed text-[var(--muted)]">{cs.description}</p>
             {tags}
           </header>
-          <div className="sticky top-20 z-10 -mx-6 mt-6 bg-[var(--background)]/90 px-6 py-3 backdrop-blur lg:hidden">
+          <div className="sticky top-20 z-10 -mx-5 mt-6 bg-[var(--background)]/90 px-5 py-3 md:-mx-8 md:px-8 backdrop-blur lg:hidden">
             <CaseNav items={nav} color={cs.color} variant="chips" />
           </div>
 
@@ -118,7 +118,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
             </figure>
           ) : cs.hero ? (
             <div className="mt-6 lg:mt-0">
-              <CaseFigure figure={cs.hero} color={cs.color} preload sizes="(min-width: 1280px) 860px, 100vw" />
+              <CaseFigure figure={cs.hero} color={cs.color} preload sizes="(min-width: 1440px) 1120px, (min-width: 1024px) 75vw, 100vw" />
             </div>
           ) : (
             <div
@@ -155,7 +155,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
             </dl>
           )}
 
-          <div className="mt-16 space-y-20">
+          <div className="mt-14 space-y-16">
             {cs.sections.map((s, i) => {
               const id = sectionId(s.heading);
               const paragraphs = s.body === undefined ? [] : Array.isArray(s.body) ? s.body : [s.body];
@@ -215,7 +215,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                   {s.figures && (
                     <div className="mt-10 space-y-10">
                       {s.figures.map((f) => (
-                        <CaseFigure key={f.src} figure={f} color={cs.color} sizes="(min-width: 1280px) 860px, 100vw" />
+                        <CaseFigure key={f.src} figure={f} color={cs.color} sizes="(min-width: 1440px) 1120px, (min-width: 1024px) 75vw, 100vw" />
                       ))}
                     </div>
                   )}
@@ -226,7 +226,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
 
           <Link
             href={`/work/${next.slug}`}
-            className="focus-ring group mt-24 flex items-center justify-between border-t border-[var(--border)] pt-8"
+            className="focus-ring group mt-20 flex items-center justify-between border-t border-[var(--border)] pt-8"
           >
             <span>
               <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--muted)]">Next · {next.sheet}</span>

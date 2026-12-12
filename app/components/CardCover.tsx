@@ -52,7 +52,7 @@ export default function CardCover({ still, video, alt = "" }: { still: string; v
 
   return (
     <div ref={wrap} className="absolute inset-0 overflow-hidden bg-[#121212]">
-      <Image src={still} alt={alt} fill sizes="(min-width: 768px) 560px, 100vw" className="object-cover" />
+      <Image src={still} alt={alt} fill sizes="(min-width: 1440px) 860px, (min-width: 768px) 60vw, 100vw" className="object-cover" />
       {armed && (
         <video
           ref={vid}
