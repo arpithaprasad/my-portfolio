@@ -163,6 +163,8 @@ export type Figure = { src: string; alt: string; caption?: string; w: number; h:
 // An interactive figure drawn by app/components/cypher/CypherVisual.tsx.
 export type VisualName = "survey" | "audit" | "follow" | "contrast" | "mode" | "layers" | "waveform" | "player" | "before-after" | "docs" | "drawn" | "principles" | "color-audit" | "heard";
 
+export type ProjectLink = { kind: "figma" | "zeroheight" | "slides"; kicker: string; label: string; href: string };
+
 export type CaseSection = {
   heading: string;
   body?: string | string[];
@@ -171,6 +173,7 @@ export type CaseSection = {
   quote?: { text: string; cite: string };
   visuals?: VisualName[]; // interactive figures, shown after the text
   figures?: Figure[];
+  links?: ProjectLink[]; // small outbound cards, shown last in the section
 };
 
 export type CaseStudy = {
@@ -188,6 +191,7 @@ export type CaseStudy = {
   locked?: boolean; // true = card shows "coming soon" and goes nowhere; no page is built
   meta: { label: string; value: string }[];
   tldr?: { label: string; text: string }[];
+  links?: ProjectLink[]; // outbound cards under the title block
   sections: CaseSection[];
 };
 
@@ -199,7 +203,12 @@ export const caseStudies: CaseStudy[] = [
     title: "Slightly out of tune: a design system for SoundCloud",
     description:
       "SoundCloud had seven versions of its Follow button and one overworked orange. We tuned it into one system.",
-    card: "/work/cypher/cover-sheet.webp",
+    card: "/work/cypher/cover-sheet-v2.webp",
+    links: [
+      { kind: "figma", kicker: "Figma", label: "Cypher UI kit v1.2", href: "https://www.figma.com/design/ZhCOg7HFu2wwCyJAeREPpt" },
+      { kind: "zeroheight", kicker: "zeroheight", label: "Cypher documentation", href: "https://zeroheight.com/6e6893db6/p/6983de-cypher" },
+      { kind: "slides", kicker: "Figma Slides", label: "Pitch deck", href: "https://www.figma.com/slides/OqpnWjEhY93qvCmFrrDbx0" },
+    ],
     tags: ["Design Systems", "Component Design", "Consumer Apps"],
     color: "#cc4302",
     hero: {
@@ -253,6 +262,7 @@ export const caseStudies: CaseStudy[] = [
         heading: "Four layers and house rules",
         body: "Three principles held it together: easy to navigate, accessible (WCAG AA) and flexible. The guides are what make Cypher a system and not just a UI kit. They say what to call things, when to use them and how they behave.",
         visuals: ["layers"],
+        links: [{ kind: "figma", kicker: "Figma", label: "Cypher UI kit v1.2", href: "https://www.figma.com/design/ZhCOg7HFu2wwCyJAeREPpt" }],
       },
       {
         heading: "Tuning orange",
@@ -281,6 +291,7 @@ export const caseStudies: CaseStudy[] = [
         heading: "Writing down the tuning",
         body: "Every zeroheight page I wrote follows one template: description, anatomy, size, usage, states and accessibility.",
         visuals: ["docs"],
+        links: [{ kind: "zeroheight", kicker: "zeroheight", label: "Cypher documentation", href: "https://zeroheight.com/6e6893db6/p/6983de-cypher" }],
       },
       {
         heading: "Tuned for every listener",
@@ -308,6 +319,7 @@ export const caseStudies: CaseStudy[] = [
           "Start from mobile. 15 of 16 listeners we surveyed use the app, and Cypher only covers desktop.",
           "Next: making every component responsive and taking Cypher to mobile, plus fixing artist purple, which only hits 2.9:1 on the dark canvas.",
         ],
+        links: [{ kind: "slides", kicker: "Figma Slides", label: "Pitch deck", href: "https://www.figma.com/slides/OqpnWjEhY93qvCmFrrDbx0" }],
       },
     ],
   },

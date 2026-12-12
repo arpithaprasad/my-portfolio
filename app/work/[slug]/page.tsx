@@ -5,6 +5,7 @@ import CaseFigure from "../../components/CaseFigure";
 import CaseNav from "../../components/CaseNav";
 import CypherVisual from "../../components/cypher/CypherVisual";
 import Footer from "../../components/Footer";
+import LinkCards from "../../components/LinkCards";
 import { caseStudies } from "../../data/portfolio";
 
 export const dynamicParams = false;
@@ -156,6 +157,8 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
             </dl>
           )}
 
+          {cs.links && <LinkCards links={cs.links} color={cs.color} className="mt-8" />}
+
           <div className="mt-14 space-y-16">
             {cs.sections.map((s, i) => {
               const id = sectionId(s.heading);
@@ -213,6 +216,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                       ))}
                     </div>
                   )}
+                  {s.links && <LinkCards links={s.links} color={cs.color} className="mt-8" />}
                   {s.figures && (
                     <div className="mt-10 space-y-10">
                       {s.figures.map((f) => (
