@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { hasImage } from "../components/CaseFigure";
 import PageShell from "../components/PageShell";
+import CardCover from "../components/CardCover";
 import { caseStudies } from "../data/portfolio";
 
 export const metadata: Metadata = { title: "Work" };
@@ -22,7 +23,9 @@ export default function WorkPage() {
                 className="relative flex aspect-[16/10] items-end p-5"
                 style={{ background: `color-mix(in srgb, ${cs.color} 16%, #f4efe8)` }}
               >
-                {cs.hero && hasImage(cs.hero.src) ? (
+                {cs.cover ? (
+                  <CardCover still={cs.cover.still} video={cs.cover.video} />
+                ) : cs.hero && hasImage(cs.hero.src) ? (
                   <Image
                     src={cs.hero.src}
                     alt=""
@@ -35,7 +38,7 @@ export default function WorkPage() {
                     Project image coming soon
                   </span>
                 )}
-                {!(cs.hero && hasImage(cs.hero.src)) && (
+                {!cs.cover && !(cs.hero && hasImage(cs.hero.src)) && (
                   <span className="relative font-mono text-[11px] tracking-[0.18em] text-[var(--card)]">{cs.sheet}</span>
                 )}
               </div>
