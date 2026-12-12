@@ -34,7 +34,7 @@ export default function CaseFigure({
         }}
       >
         {ready ? (
-          <Image src={figure.src} alt={figure.alt} fill sizes={sizes} preload={preload} className="object-contain" />
+          <Image src={figure.src} alt={figure.alt} fill sizes={sizes} preload={preload} unoptimized={figure.crisp} className="object-contain" />
         ) : (
           <div className="absolute inset-0 grid place-items-center p-6 text-center">
             <p className="max-w-md text-sm leading-relaxed text-[var(--muted)]">
