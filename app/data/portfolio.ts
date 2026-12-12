@@ -184,6 +184,7 @@ export type CaseStudy = {
   hero?: Figure; // also used as the card image
   heroVideo?: { src: string; label: string }; // plays in place of the hero image (hero is its poster)
   cover?: { still: string; video: string }; // work-card cover: still scene, clip plays on hover
+  locked?: boolean; // true = card shows "coming soon" and goes nowhere; no page is built
   meta: { label: string; value: string }[];
   tldr?: { label: string; text: string }[];
   sections: CaseSection[];
@@ -565,6 +566,7 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "firstspark",
     sheet: "A-101",
+    locked: true,
     name: "FirstSpark",
     description: "Designing confidence for first-gen immigrants navigating the U.S. financial system.",
     tags: ["UX Design", "Financial Services"],
@@ -584,24 +586,23 @@ export const caseStudies: CaseStudy[] = [
     ],
   },
   {
-    slug: "pottery-town",
+    slug: "krush",
     sheet: "A-103",
-    name: "Pottery Town",
-    description: "Making craft communities visible through cultural storytelling.",
-    tags: ["UX/Visual Design", "Culture"],
-    color: "#7d8f5c",
+    locked: true,
+    name: "Krush",
+    title: "We matched. Now what?",
+    description:
+      "Krush, an Asian and Asian-diaspora centered dating app, is good at getting people matched. We looked at what happens after that.",
+    tags: ["Client project", "UX research", "Dating"],
+    color: "#b8406a",
     meta: [
-      { label: "Role", value: "[Your role]" },
-      { label: "Timeline", value: "[Duration]" },
-      { label: "Team", value: "[Team / solo]" },
-      { label: "Tools", value: "[Figma, …]" },
+      { label: "Role", value: "Design lead" },
+      { label: "Timeline", value: "Aug to Dec 2026" },
+      { label: "Team", value: "Emma Stephen, Madison Magnani, ShanShan Lai, Zeqian (Cherry) Li, me" },
+      { label: "Client", value: "Krush, by Curelation, Co." },
     ],
     sections: [
-      { heading: "Overview", body: "[One paragraph: what the project is, who it's for, and the outcome.]" },
-      { heading: "The problem", body: "[Why this craft community is under-seen.]" },
-      { heading: "Research", body: "[Who you talked to, what you learned.]" },
-      { heading: "Design process", body: "[Key iterations and the decisions behind them.]" },
-      { heading: "Outcome", body: "[Final design, results, and what you'd do next.]" },
+      { heading: "Overview", body: "[Case study coming soon.]" },
     ],
   },
 ];

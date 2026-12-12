@@ -10,7 +10,7 @@ import { caseStudies } from "../../data/portfolio";
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return caseStudies.map((cs) => ({ slug: cs.slug }));
+  return caseStudies.filter((cs) => !cs.locked).map((cs) => ({ slug: cs.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
@@ -31,10 +31,11 @@ const sectionId = (heading: string) =>
  */
 export default async function CaseStudyPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const index = caseStudies.findIndex((c) => c.slug === slug);
+  const open = caseStudies.filter((c) => !c.locked);
+  const index = open.findIndex((c) => c.slug === slug);
   if (index === -1) notFound();
-  const cs = caseStudies[index];
-  const next = caseStudies[(index + 1) % caseStudies.length];
+  const cs = open[index];
+  const next = open[(index + 1) % open.length];
   const nav = cs.sections.map((s) => ({ id: sectionId(s.heading), label: s.heading }));
   const title = cs.title ?? cs.name;
 
