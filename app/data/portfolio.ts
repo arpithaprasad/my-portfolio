@@ -161,7 +161,7 @@ export const builtWith = ["Figma", "Blender", "Next.js", "React", "Tailwind CSS"
 export type Figure = { src: string; alt: string; caption?: string; w: number; h: number; crisp?: boolean }; // crisp: serve the file as-is, no resizing
 
 // An interactive figure drawn by app/components/cypher/CypherVisual.tsx.
-export type VisualName = "survey" | "follow" | "contrast" | "mode" | "layers" | "waveform" | "player" | "before-after";
+export type VisualName = "survey" | "audit" | "follow" | "contrast" | "mode" | "layers" | "waveform" | "player" | "before-after";
 
 export type CaseSection = {
   heading: string;
@@ -508,26 +508,8 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         heading: "The audit found the off notes",
-        body: "We took the desktop site apart into 15 categories and grouped what we found into six insights.",
-        findings: [
-          { title: "Same job, different look", body: "Seven Follow and Following styles. Two versions of every search field." },
-          { title: "Visuals that don't match", body: "Three typefaces, and brand colors that differ from the UI." },
-          { title: "No meaning behind the choices", body: "Nothing explains a grey, a size or an orange." },
-          { title: "Hidden interactions", body: "Play counts are clickable but look like decoration." },
-          { title: "Scale that doesn't hold up", body: "Some text sits below accessibility minimums." },
-          { title: "The opportunity", body: "Give every variation a reason, and build accessibility in." },
-        ],
-        visuals: ["follow"],
-        figures: [
-          {
-            src: "/work/cypher/insights-board.webp",
-            alt: "The team's insights board from the SoundCloud deconstruction",
-            caption: "Our insights board from the deconstruction file.",
-            w: 3600,
-            h: 3264,
-            crisp: true,
-          },
-        ],
+        body: "We took the desktop site apart into 15 categories and grouped what we found into six insights. Each one came down to the same thing: a decision nobody wrote down, made again on every page.",
+        visuals: ["audit", "follow"],
       },
       {
         heading: "Why redesign, not just unify",

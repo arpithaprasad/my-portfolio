@@ -15,6 +15,7 @@ const ARTIST = "#5744d9";
 
 export type CypherVisualName =
   | "survey"
+  | "audit"
   | "follow"
   | "contrast"
   | "mode"
@@ -27,6 +28,8 @@ export default function CypherVisual({ name }: { name: CypherVisualName }) {
   switch (name) {
     case "survey":
       return <Survey />;
+    case "audit":
+      return <AuditWall />;
     case "follow":
       return <FollowSnap />;
     case "contrast":
@@ -140,6 +143,58 @@ function Survey() {
           </ul>
         </div>
       </div>
+    </Plate>
+  );
+}
+
+/* ---------- 1b. Audit: six numbers that explain the 2.9 ---------- */
+
+const AUDIT = [
+  { n: 7, suffix: "", label: "Follow and Following button styles", detail: "Four Following, three Follow" },
+  { n: 2, suffix: "", label: "builds of every search field", detail: "A box and a pill, icons on opposite sides" },
+  { n: 3, suffix: "", label: "typefaces across product and marketing", detail: "Söhne, Inter, Interstate" },
+  { n: 3, suffix: "", label: "jobs for one orange", detail: "Upgrades, switches, playback" },
+  { n: 7, suffix: "+", label: "image sizes with no rule", detail: "Square and circle, page by page" },
+  { n: 2, suffix: "", label: "ways to show playback progress", detail: "Bottom player vs. page waveform" },
+];
+
+function AuditNumber({ n, suffix, run, delay }: { n: number; suffix: string; run: boolean; delay: number }) {
+  const reduce = useReducedMotion();
+  const [v, setV] = useState(reduce ? n : 0);
+  useEffect(() => {
+    if (!run || reduce) return;
+    const c = animate(0, n, { duration: 1.1, delay, ease: [0.16, 1, 0.3, 1], onUpdate: (x) => setV(Math.round(x)) });
+    return () => c.stop();
+  }, [run, n, delay, reduce]);
+  return (
+    <span className="font-mono text-5xl font-semibold tabular-nums md:text-6xl" style={{ color: ORANGE }}>
+      {v}
+      {suffix}
+    </span>
+  );
+}
+
+function AuditWall() {
+  const ref = useRef<HTMLUListElement>(null);
+  const inView = useInView(ref, { once: true, amount: 0.35 });
+  const reduce = useReducedMotion();
+  return (
+    <Plate caption="Six numbers from our audit of SoundCloud's desktop site.">
+      <ul ref={ref} className="grid grid-cols-2 gap-px bg-[#2a2a2a] md:grid-cols-3">
+        {AUDIT.map((a, i) => (
+          <motion.li
+            key={a.label}
+            initial={reduce ? false : { opacity: 0, y: 16 }}
+            animate={inView ? { opacity: 1, y: 0 } : undefined}
+            transition={{ delay: i * 0.12, duration: 0.45 }}
+            className="flex flex-col gap-2 bg-[#121212] p-4 sm:p-6 md:p-7"
+          >
+            <AuditNumber n={a.n} suffix={a.suffix} run={inView} delay={i * 0.12} />
+            <span className="text-sm font-semibold leading-snug md:text-base">{a.label}</span>
+            <span className="text-xs text-[#a0a0a0] md:text-sm">{a.detail}</span>
+          </motion.li>
+        ))}
+      </ul>
     </Plate>
   );
 }
