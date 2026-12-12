@@ -15,13 +15,13 @@ export default function Footer() {
   const { email, linkedin } = portfolio.contact;
   return (
     <footer
-      className="bg-[var(--burgundy)] px-6 pb-8 pt-14 text-[var(--background)] md:px-12"
+      className="bg-[var(--burgundy)] px-5 md:px-8 pb-8 pt-14 text-[var(--background)]"
       style={{
         backgroundImage: "radial-gradient(rgba(240,162,98,0.14) 1.4px, transparent 1.6px)",
         backgroundSize: "32px 32px",
       }}
     >
-      <div className="mx-auto max-w-6xl">
+      <div className="mx-auto w-full max-w-[1440px]">
         <div className="grid grid-cols-2 gap-x-8 gap-y-10 lg:grid-cols-[minmax(0,2.2fr)_minmax(0,1fr)_minmax(0,1fr)] lg:gap-12">
           <div className="col-span-2 flex items-start gap-5 lg:col-span-1">
             <Logo size={64} inverse className="hidden shrink-0 -rotate-6 sm:block" />

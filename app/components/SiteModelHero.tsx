@@ -116,11 +116,11 @@ export default function SiteModelHero() {
 
   return (
     <main
-      className="relative -mt-20 overflow-hidden px-6 pt-24 md:px-12"
+      className="relative -mt-20 overflow-hidden px-5 md:px-8 pt-24"
       style={{ background: `linear-gradient(180deg, ${model.ground[0]} 0%, ${model.ground[1]} 70%, var(--background) 100%)` }}
       aria-labelledby="hero-heading"
     >
-      <div className="mx-auto grid min-h-[calc(100svh-6rem)] w-full max-w-6xl grid-cols-1 content-center items-center gap-6 pb-10 lg:grid-cols-12 lg:gap-4">
+      <div className="mx-auto grid min-h-[calc(100svh-6rem)] w-full max-w-[1440px] grid-cols-1 content-center items-center gap-6 pb-10 lg:grid-cols-12 lg:gap-4">
         {/* Copy */}
         <div className="relative z-10 lg:col-span-4">
           <h1
