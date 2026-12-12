@@ -184,6 +184,7 @@ export type CaseStudy = {
   hero?: Figure; // also used as the card image
   heroVideo?: { src: string; label: string }; // plays in place of the hero image (hero is its poster)
   cover?: { still: string; video: string }; // work-card cover: still scene, clip plays on hover
+  card?: string; // static work-card image (takes priority over cover and hero)
   locked?: boolean; // true = card shows "coming soon" and goes nowhere; no page is built
   meta: { label: string; value: string }[];
   tldr?: { label: string; text: string }[];
@@ -198,7 +199,7 @@ export const caseStudies: CaseStudy[] = [
     title: "Slightly out of tune: a design system for SoundCloud",
     description:
       "SoundCloud had seven versions of its Follow button and one overworked orange. We tuned it into one system.",
-    cover: { still: "/work/cypher/cover-still.webp", video: "/work/cypher/cover-hover.mp4" },
+    card: "/work/cypher/cover-sheet.webp",
     tags: ["Design Systems", "Component Design", "Consumer Apps"],
     color: "#cc4302",
     hero: {

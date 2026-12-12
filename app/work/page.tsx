@@ -29,9 +29,9 @@ export default function WorkPage() {
 }
 
 function OpenCard({ cs }: { cs: CaseStudy }) {
-  const heroReady = !cs.cover && cs.hero && hasImage(cs.hero.src);
+  const heroReady = !cs.card && !cs.cover && cs.hero && hasImage(cs.hero.src);
   // the cover keeps its own shape, so nothing in it gets cropped
-  const ratio = cs.cover ? "16 / 10" : heroReady ? `${cs.hero!.w} / ${cs.hero!.h}` : "16 / 9";
+  const ratio = cs.card || cs.cover ? "16 / 10" : heroReady ? `${cs.hero!.w} / ${cs.hero!.h}` : "16 / 9";
   return (
     <Link
       href={`/work/${cs.slug}`}
@@ -42,7 +42,15 @@ function OpenCard({ cs }: { cs: CaseStudy }) {
         className="relative self-start md:self-stretch"
         style={{ background: `color-mix(in srgb, ${cs.color} 16%, #f4efe8)`, aspectRatio: ratio }}
       >
-        {cs.cover ? (
+        {cs.card ? (
+          <Image
+            src={cs.card}
+            alt=""
+            fill
+            sizes="(min-width: 1440px) 860px, (min-width: 768px) 60vw, 100vw"
+            className="object-cover transition-transform duration-500 group-hover:scale-[1.015] motion-reduce:group-hover:scale-100"
+          />
+        ) : cs.cover ? (
           <CardCover still={cs.cover.still} video={cs.cover.video} />
         ) : heroReady ? (
           <Image
