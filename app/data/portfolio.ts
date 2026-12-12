@@ -203,7 +203,7 @@ export const caseStudies: CaseStudy[] = [
     title: "Slightly out of tune: a design system for SoundCloud",
     description:
       "SoundCloud had seven versions of its Follow button and one overworked orange. We tuned it into one system.",
-    card: "/work/cypher/cover-sheet-v2.webp",
+    card: "/work/cypher/cover-case.webp",
     links: [
       { kind: "figma", kicker: "Figma", label: "Cypher UI kit v1.2", href: "https://www.figma.com/design/ZhCOg7HFu2wwCyJAeREPpt" },
       { kind: "zeroheight", kicker: "zeroheight", label: "Cypher documentation", href: "https://zeroheight.com/6e6893db6/p/6983de-cypher" },
