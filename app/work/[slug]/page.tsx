@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import CaseFigure from "../../components/CaseFigure";
 import CaseNav from "../../components/CaseNav";
+import CypherVisual from "../../components/cypher/CypherVisual";
 import Footer from "../../components/Footer";
 import { caseStudies } from "../../data/portfolio";
 
@@ -99,7 +100,23 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
             <CaseNav items={nav} color={cs.color} variant="chips" />
           </div>
 
-          {cs.hero ? (
+          {cs.heroVideo && cs.hero ? (
+            <figure className="mt-6 lg:mt-0">
+              <video
+                className="w-full rounded-lg bg-[#121212]"
+                style={{ aspectRatio: `${cs.hero.w} / ${cs.hero.h}` }}
+                src={cs.heroVideo.src}
+                poster={cs.hero.src}
+                autoPlay
+                muted
+                loop
+                playsInline
+                controls
+                preload="metadata"
+                aria-label={cs.heroVideo.label}
+              />
+            </figure>
+          ) : cs.hero ? (
             <div className="mt-6 lg:mt-0">
               <CaseFigure figure={cs.hero} color={cs.color} preload sizes="(min-width: 1280px) 860px, 100vw" />
             </div>
@@ -188,6 +205,13 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                       </figure>
                     )}
                   </div>
+                  {s.visuals && (
+                    <div className="mt-10 space-y-10">
+                      {s.visuals.map((v) => (
+                        <CypherVisual key={v} name={v} />
+                      ))}
+                    </div>
+                  )}
                   {s.figures && (
                     <div className="mt-10 space-y-10">
                       {s.figures.map((f) => (
