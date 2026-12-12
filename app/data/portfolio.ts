@@ -161,7 +161,7 @@ export const builtWith = ["Figma", "Blender", "Next.js", "React", "Tailwind CSS"
 export type Figure = { src: string; alt: string; caption?: string; w: number; h: number; crisp?: boolean }; // crisp: serve the file as-is, no resizing
 
 // An interactive figure drawn by app/components/cypher/CypherVisual.tsx.
-export type VisualName = "survey" | "audit" | "follow" | "contrast" | "mode" | "layers" | "waveform" | "player" | "before-after" | "docs";
+export type VisualName = "survey" | "audit" | "follow" | "contrast" | "mode" | "layers" | "waveform" | "player" | "before-after" | "docs" | "drawn";
 
 export type CaseSection = {
   heading: string;
@@ -559,26 +559,13 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         heading: "Writing down the tuning",
-        body: "Every zeroheight page I wrote follows one template: description, anatomy, size, usage, states and accessibility. Writing the accessibility part changed the components. The waveform became a keyboard slider (arrows skip 5 seconds, screen readers hear \"1:24 of 3:30\"), and the comments switch announces on or off. I also made the shortcut covers and illustrations for the docs.",
+        body: "Every zeroheight page I wrote follows one template: description, anatomy, size, usage, states and accessibility. Writing the accessibility part changed the components. The waveform became a keyboard slider (arrows skip 5 seconds, screen readers hear \"1:24 of 3:30\"), and the comments switch announces on or off.",
         visuals: ["docs"],
-        figures: [
-          {
-            src: "/work/cypher/zh-covers.webp",
-            alt: "Orange illustrated shortcut covers for the zeroheight docs",
-            caption: "Shortcut covers I drew for the zeroheight site.",
-            w: 3456,
-            h: 2624,
-            crisp: true,
-          },
-          {
-            src: "/work/cypher/logo-explorations.webp",
-            alt: "Four logo explorations where a dotted waveform builds into the SoundCloud cloud",
-            caption: "Logo explorations.",
-            w: 3388,
-            h: 748,
-            crisp: true,
-          },
-        ],
+      },
+      {
+        heading: "Drawing the parts",
+        body: "I drew the pieces of Cypher that aren't boxes with text in them: the logo, the artist tool illustrations, the zeroheight covers and the waveform and comment pieces.",
+        visuals: ["drawn"],
       },
       {
         heading: "In tune, still SoundCloud",
@@ -586,15 +573,15 @@ export const caseStudies: CaseStudy[] = [
         visuals: ["before-after"],
       },
       {
-        heading: "Most of my best decisions were cuts",
+        heading: "If I did it again",
         body: [
-          "The pitch went well. Porsche taught me a design system isn't a skin. Cypher taught me it isn't a cleanup either. It's a set of decisions about what to keep.",
+          "The pitch went well. Looking back, there are three things I'd do differently.",
         ],
         points: [
-          "Next: artist tools, uploads and marketing pages",
-          "Mobile, since 15 of 16 listeners use the app",
-          "Artist purple on the dark canvas (2.9:1) still needs work",
-          "Test the toggle and waveform with real listeners",
+          "Merge into the team file sooner. I only caught my duplicate Action button when our files came together.",
+          "Test the waveform instead of picking it by eye. Dots beat LED on looks alone, and I'd put both in front of listeners first.",
+          "Start from mobile. 15 of 16 listeners we surveyed use the app, and Cypher only covers desktop.",
+          "Next: making every component responsive and taking Cypher to mobile, plus fixing artist purple, which only hits 2.9:1 on the dark canvas.",
         ],
       },
     ],

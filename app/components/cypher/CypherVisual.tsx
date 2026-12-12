@@ -3,6 +3,7 @@
 import { animate, motion, useInView, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import DocBuild from "./DocBuild";
+import DrawnGallery from "./DrawnGallery";
 
 /*
  * Interactive figures for the Cypher case study. Every component image is a
@@ -24,7 +25,8 @@ export type CypherVisualName =
   | "waveform"
   | "player"
   | "before-after"
-  | "docs";
+  | "docs"
+  | "drawn";
 
 export default function CypherVisual({ name }: { name: CypherVisualName }) {
   switch (name) {
@@ -48,6 +50,8 @@ export default function CypherVisual({ name }: { name: CypherVisualName }) {
       return <ScreensSlider />;
     case "docs":
       return <DocBuild />;
+    case "drawn":
+      return <DrawnGallery />;
   }
 }
 
@@ -300,13 +304,12 @@ function BeforeAfter({
   }, [inView, reduce]);
 
   return (
+    <div>
     <div ref={ref} className="relative select-none overflow-hidden rounded-lg bg-[#121212]" style={{ aspectRatio: aspect }}>
       <div className="absolute inset-0">{after}</div>
       <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}>
         {before}
       </div>
-      <span className={`${mono} absolute left-3 top-3 rounded-full bg-black/70 px-3 py-1 text-white`}>{beforeLabel}</span>
-      <span className={`${mono} absolute right-3 top-3 rounded-full bg-black/70 px-3 py-1 text-white`}>{afterLabel}</span>
       <div className="pointer-events-none absolute inset-y-0 w-0.5 bg-white" style={{ left: `${pos}%` }}>
         <span className="absolute left-1/2 top-1/2 grid h-10 w-10 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white text-sm font-bold text-[#121212] shadow-lg">
           ↔
@@ -325,6 +328,11 @@ function BeforeAfter({
         }}
         className="absolute inset-0 h-full w-full cursor-ew-resize opacity-0"
       />
+    </div>
+      <div className={`${mono} mt-2 flex justify-between gap-4 text-[var(--muted)]`}>
+        <span>← {beforeLabel}</span>
+        <span className="text-right">{afterLabel} →</span>
+      </div>
     </div>
   );
 }
@@ -535,13 +543,13 @@ function ElapsedPill({ x, y, box, seconds }: { x: number; y: number; box: { w: n
   const cq = (px: number) => `${(px / box.w) * 100}cqw`;
   return (
     <span
-      className="absolute grid place-items-center font-mono font-medium leading-none tabular-nums"
+      className="absolute grid place-items-center font-medium leading-none tabular-nums"
       style={{
         left: `${(x / box.w) * 100}%`,
         top: `${(y / box.h) * 100}%`,
         width: `${(46 / box.w) * 100}%`,
         height: `${(24 / box.h) * 100}%`,
-        borderRadius: cq(6),
+        borderRadius: 9999,
         background: "#501400",
         color: "#fe875f",
         fontSize: cq(11),
