@@ -161,7 +161,7 @@ export const builtWith = ["Figma", "Blender", "Next.js", "React", "Tailwind CSS"
 export type Figure = { src: string; alt: string; caption?: string; w: number; h: number; crisp?: boolean }; // crisp: serve the file as-is, no resizing
 
 // An interactive figure drawn by app/components/cypher/CypherVisual.tsx.
-export type VisualName = "survey" | "audit" | "follow" | "contrast" | "mode" | "layers" | "waveform" | "player" | "before-after" | "docs" | "drawn";
+export type VisualName = "survey" | "audit" | "follow" | "contrast" | "mode" | "layers" | "waveform" | "player" | "before-after" | "docs" | "drawn" | "principles" | "color-audit";
 
 export type CaseSection = {
   heading: string;
@@ -508,7 +508,7 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         heading: "The audit found the off notes",
-        body: "We took the desktop site apart into 15 categories and grouped what we found into six insights. Each one came down to the same thing: a decision nobody wrote down, made again on every page.",
+        body: "We took the desktop site apart into 15 categories. Five problems kept coming up, and each one came down to the same thing: a decision nobody wrote down, made again on every page.",
         visuals: ["audit", "follow"],
       },
       {
@@ -517,6 +517,7 @@ export const caseStudies: CaseStudy[] = [
           "Unifying meant picking one of the seven buttons and copying it everywhere. But a lot of what we found was wrong, not just mismatched, so copying it would spread the problems. And I'd already seen what perfect consistency did in Porsche.",
         ],
         quote: { text: "The audit decides what's wrong. The listeners decide what stays.", cite: "How we split the job" },
+        visuals: ["principles"],
       },
       {
         heading: "Four layers and house rules",
@@ -525,23 +526,9 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         heading: "Tuning orange",
-        body: "Orange sold upgrades, switched things on and showed playback, and it failed contrast with white text. Color was my part, so I gave every color one job: 100 primitives and 193 semantic tokens, each named for what it does.",
-        points: [
-          "I moved the listener accent one step to #CC4302, which takes white text from 3.2:1 to 4.8:1.",
-          "Two modes, Listener and Artist (#5744D9). Same component, different mode.",
-          "Takeaway: a clear token name is tiny documentation.",
-        ],
-        visuals: ["contrast", "mode"],
-        figures: [
-          {
-            src: "/work/cypher/color-flow.webp",
-            alt: "Diagram following one orange from primitive to semantic to component token",
-            caption: "One orange, from primitive to semantic to component token.",
-            w: 3400,
-            h: 1824,
-            crisp: true,
-          },
-        ],
+        body: "Color was my part. The deconstruction showed what was off, so I started there.",
+        points: ["Takeaway: a clear token name is tiny documentation."],
+        visuals: ["color-audit", "contrast", "mode"],
       },
       {
         heading: "Finding the beat",
