@@ -199,7 +199,7 @@ export const caseStudies: CaseStudy[] = [
     description:
       "SoundCloud had seven versions of its Follow button and one overworked orange. We tuned it into one system.",
     cover: { still: "/work/cypher/cover-still.webp", video: "/work/cypher/cover-hover.mp4" },
-    tags: ["Design systems", "Team of 4", "zeroheight"],
+    tags: ["Design Systems", "Component Design", "Consumer Apps"],
     color: "#cc4302",
     hero: {
       src: "/work/cypher/poster-4k.webp",
