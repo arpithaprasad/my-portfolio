@@ -37,7 +37,7 @@ export default function DrawnGallery() {
         <Tile label="Logo · Playback Split">
           <div className="grid h-full place-items-center p-6">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={A + "logo-final.webp"} alt="" className="w-2/3 max-w-[180px] rounded-xl" />
+            <img src={A + "logo-final.webp"} alt="" className="w-3/4 max-w-[200px]" />
           </div>
         </Tile>
 
@@ -85,10 +85,19 @@ export default function DrawnGallery() {
         </Tile>
 
         {/* Logo explorations */}
-        <Tile label="Logo directions before the final" className="md:col-span-3">
-          <div className="grid h-full place-items-center px-4 py-6">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={A + "logo-explorations.webp"} alt="" className="w-full" />
+        <Tile label="Directions before the final" className="md:col-span-3">
+          <div className="grid grid-cols-3 gap-3 px-4 pb-10 pt-6 md:px-6">
+            {[
+              ["logo-dir1", "Dotted rise"],
+              ["logo-dir2", "Orange gradient"],
+              ["logo-dir3", "Cloud outline"],
+            ].map(([f, n]) => (
+              <div key={f} className="flex flex-col items-center gap-2">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={A + f + ".webp"} alt="" className="w-full max-w-[150px]" />
+                <span className="text-center text-[11px] text-[#a0a0a0] md:text-xs">{n}</span>
+              </div>
+            ))}
           </div>
         </Tile>
       </div>
